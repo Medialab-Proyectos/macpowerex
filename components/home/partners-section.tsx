@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 const partners = [
@@ -17,82 +16,70 @@ const partners = [
 ];
 
 export function PartnersSection() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer) return;
-
-    let scrollAmount = 0;
-    const scrollSpeed = 0.5;
-
-    const scroll = () => {
-      scrollAmount += scrollSpeed;
-      if (scrollContainer) {
-        scrollContainer.scrollLeft = scrollAmount;
-
-        // Reset when reached the middle (since we duplicate content)
-        if (scrollAmount >= scrollContainer.scrollWidth / 2) {
-          scrollAmount = 0;
-        }
-      }
-    };
-
-    const intervalId = setInterval(scroll, 20);
-    return () => clearInterval(intervalId);
-  }, []);
-
   return (
-    <section className="border-y border-border bg-background py-12">
+    <section className="relative border-y border-border/50 bg-background py-16 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <div className="flex flex-col items-center gap-8">
-          {/* Text */}
-          <div className="text-center">
-            <h2 className="text-2xl font-semibold text-foreground md:text-3xl">
-              Marcas Estratégicas
-            </h2>
-            <p className="mt-2 text-base text-muted-foreground">
-              Respaldados por las mejores marcas tecnológicas del mundo
-            </p>
-          </div>
+        {/* Header */}
+        <div className="text-center mb-10">
+          <span className="inline-block mb-3 text-xs font-bold tracking-widest uppercase text-[#2EAFC7]">
+            Alianzas estratégicas
+          </span>
+          <h2 className="text-2xl font-bold text-foreground md:text-3xl">
+            Respaldados por las mejores marcas
+          </h2>
+        </div>
+      </div>
 
-          {/* Carousel */}
-          <div className="relative w-full overflow-hidden py-6">
-            {/* Fade edges */}
-            <div className="pointer-events-none absolute left-0 top-0 h-full w-24 z-10 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 h-full w-24 z-10 bg-gradient-to-l from-background to-transparent" />
+      {/* CSS-only infinite marquee */}
+      <div className="relative w-full">
+        {/* Fade edges */}
+        <div className="pointer-events-none absolute left-0 top-0 h-full w-32 z-10 bg-gradient-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-32 z-10 bg-gradient-to-l from-background to-transparent" />
 
-            <div
-              ref={scrollRef}
-              className="flex gap-16 overflow-x-hidden overflow-y-hidden"
-              style={{ 
-                scrollBehavior: 'auto',
-                scrollbarWidth: 'none',
-                msOverflowStyle: 'none',
-              }}
-            >
-              {/* Duplicate the logos array for seamless infinite scroll */}
-              {[...partners, ...partners].map((partner, index) => (
+        <div className="flex overflow-hidden">
+          <div className="animate-marquee flex shrink-0 items-center gap-16 pr-16">
+            {partners.map((partner) => (
+              <div
+                key={partner.name}
+                className="flex-shrink-0 flex items-center justify-center group"
+              >
                 <div
-                  key={`${partner.name}-${index}`}
-                  className="flex-shrink-0 flex items-center justify-center group"
+                  className="transition-all duration-500 ease-out
+                    grayscale opacity-40 dark:brightness-0 dark:invert dark:opacity-40
+                    group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 dark:group-hover:brightness-100 dark:group-hover:invert-0"
                 >
-                  <div
-                    className="transition-all duration-300 ease-in-out
-                      grayscale opacity-50 dark:brightness-0 dark:invert dark:opacity-55
-                      group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 dark:group-hover:brightness-100 dark:group-hover:invert-0"
-                  >
-                    <Image
-                      src={partner.logo}
-                      alt={partner.name}
-                      width={181}
-                      height={112}
-                      className="h-24 w-auto object-contain"
-                    />
-                  </div>
+                  <Image
+                    src={partner.logo}
+                    alt={partner.name}
+                    width={181}
+                    height={112}
+                    className="h-20 w-auto object-contain"
+                  />
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
+          </div>
+          <div className="animate-marquee flex shrink-0 items-center gap-16 pr-16" aria-hidden="true">
+            {partners.map((partner) => (
+              <div
+                key={`dup-${partner.name}`}
+                className="flex-shrink-0 flex items-center justify-center group"
+              >
+                <div
+                  className="transition-all duration-500 ease-out
+                    grayscale opacity-40 dark:brightness-0 dark:invert dark:opacity-40
+                    group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 dark:group-hover:brightness-100 dark:group-hover:invert-0"
+                >
+                  <Image
+                    src={partner.logo}
+                    alt={partner.name}
+                    width={181}
+                    height={112}
+                    className="h-20 w-auto object-contain"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

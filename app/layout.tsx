@@ -1,15 +1,16 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Lato } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from "@/components/theme-provider"
 import { PageIntro } from "@/components/layout/page-intro"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-const lato = Lato({ 
+const inter = Inter({ 
   subsets: ["latin"],
-  weight: ["300", "400", "700", "900"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
 import { StructuredData } from '@/components/structured-data'
@@ -44,10 +45,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   alternates: {
-    canonical: '/',
-    languages: {
-      'es-CO': '/es-CO',
-    },
+    canonical: 'https://www.macpower.com.co',
   },
   openGraph: {
     title: 'MacPower IT Solutions | Expertos en Tecnología Apple para Empresas',
@@ -118,7 +116,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <script src="https://t.contentsquare.net/uxa/1a3415ef76f8a.js" async />
         {/* End ContentSquare / Hotjar */}
       </head>
-      <body className={`${lato.className} antialiased`}>
+      <body className={`${inter.className} antialiased`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

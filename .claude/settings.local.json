@@ -18,7 +18,10 @@
       "Bash(cd \"C:/Users/coben/OneDrive/Desktop/Simon/Web/Version1/simonweb\" && npm run build 2>&1 | tail -30)",
       "Bash(cd \"C:\\\\Users\\\\coben\\\\OneDrive\\\\Desktop\\\\Simon\\\\Web\\\\Version1\\\\simonweb\" && npm run build 2>&1 | tail -30)",
       "Bash(cd:*)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "Bash(pnpm build:*)",
+      "Bash(npx tsc:*)",
+      "Bash(find:*)"
     ]
   }
 }
